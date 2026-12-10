@@ -45,6 +45,9 @@ so the first launch needs right-click → **Open**.
 The bundled OmniVoice TTS binaries are not built from source here: put the prebuilt
 `omnivoice-tts` files in `electron/build/omnivoice-tts/` before packaging, or the step is skipped.
 
+The small `voicestudio-desktop-bridge` helper is compiled with Rust (`cargo`). Without Rust, copy the
+same-version prebuilt helper from an official VoiceStudio release into `electron/build/native-helper/`.
+
 To redraw the icon, edit `branding/mitthu.svg` and run `python3 branding/build_icons.py`
 (macOS only; it uses `qlmanage`, `sips` and `iconutil`).
 
