@@ -1,21 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="VoiceStudio">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Mitthu">
   <defs>
-    <linearGradient id="tile" x1="7" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#211B2B"/>
-      <stop offset="1" stop-color="#120F18"/>
+    <linearGradient id="haldi" x1="6" y1="4" x2="58" y2="62" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD54A"/>
+      <stop offset="1" stop-color="#F39C12"/>
     </linearGradient>
-    <radialGradient id="warmth" cx="0" cy="0" r="1" gradientTransform="translate(49 13) rotate(132) scale(42)" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#6A2D4C" stop-opacity="0.44"/>
-      <stop offset="1" stop-color="#6A2D4C" stop-opacity="0"/>
-    </radialGradient>
-    <linearGradient id="voice" x1="7" y1="18" x2="59" y2="46" gradientUnits="userSpaceOnUse">
-      <stop stop-color="#FFD0DB"/>
-      <stop offset="0.5" stop-color="#F47FA3"/>
-      <stop offset="1" stop-color="#F7AE73"/>
+    <linearGradient id="feather" x1="40" y1="12" x2="10" y2="60" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8BE05A"/>
+      <stop offset="1" stop-color="#23944A"/>
     </linearGradient>
+    <clipPath id="tile"><rect x="2" y="2" width="60" height="60" rx="15"/></clipPath>
+    <clipPath id="bird"><circle cx="25" cy="28" r="15"/><ellipse cx="20" cy="56" rx="16" ry="19"/></clipPath>
   </defs>
-  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#tile)"/>
-  <rect x="2.5" y="2.5" width="59" height="59" rx="14.5" fill="url(#warmth)" stroke="#FFFFFF" stroke-opacity="0.09"/>
-  <path d="M6 34c4 0 5-7 9-7 5 0 4 14 9 14 5 0 4-23 9-23s4 28 9 28 4-21 9-21c4 0 5 9 8 9" fill="none" stroke="url(#voice)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M50 9c.7 4.3 3.7 7.3 8 8-4.3.7-7.3 3.7-8 8-.7-4.3-3.7-7.3-8-8 4.3-.7 7.3-3.7 8-8Z" fill="#FFE5B5"/>
+  <rect x="2" y="2" width="60" height="60" rx="15" fill="url(#haldi)"/>
+  <g clip-path="url(#tile)">
+    <ellipse cx="20" cy="56" rx="16" ry="19" fill="url(#feather)"/>
+    <path d="M7 64C7 55 10 49 17 47c4 4 5 11 3 17Z" fill="#1C7A3C"/>
+    <path d="M31 18.5C39 17 48 21 48.5 31c.1 2.5-.5 4.5-1.7 6-.8-3-3.3-4.8-7.3-5-3.5 0-6.5 1-8.5 2Z" fill="#E5322D"/>
+    <path d="M33 33.5c5-1.1 9.5.1 10.5 2.1-1.5 3-5 4-7.5 2.6-1.5-.8-2.5-2.2-3-4.7Z" fill="#A91F25"/>
+    <circle cx="25" cy="28" r="15" fill="url(#feather)"/>
+    <g clip-path="url(#bird)" fill="none" stroke-linecap="round">
+      <path d="M24 46.9C17.5 46.5 11.5 43 8 37.5" stroke="#FF7AAE" stroke-width="2.4"/>
+      <path d="M37 37C34.5 41.8 28.5 44.6 22.5 44.2 16.5 43.8 11 40.5 7.5 35" stroke="#1A1220" stroke-width="2.6"/>
+    </g>
+    <circle cx="31" cy="25" r="3.6" fill="#FFF4D6" stroke="#F08A24" stroke-width=".9"/>
+    <circle cx="31.8" cy="25" r="1.9" fill="#1A1220"/>
+    <circle cx="32.4" cy="24.3" r=".6" fill="#FFFFFF"/>
+  </g>
+  <path d="M51.5 25.5c2.5 3 2.5 8 0 11" fill="none" stroke="#4A1D3F" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M55.5 21.5c4 5 4 14 0 19" fill="none" stroke="#4A1D3F" stroke-width="2.4" stroke-linecap="round"/>
 </svg>

@@ -203,3 +203,6 @@ backend/assets/samples/demo/dubbing/*.src.wav
 
 # Per-user Visual Studio Code workspace settings.
 /.vscode/settings.json
+
+# Mitthu: prebuilt native helper staged from an official release (see native-helper-build.mjs)
+electron/build/native-helper/

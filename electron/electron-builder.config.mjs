@@ -55,7 +55,7 @@ if (
 ) {
   throw new Error(`Unsupported Electron update channel: ${updateChannel}`);
 }
-const updateUrl = 'https://github.com/debpalash/VoiceStudio/releases/latest/download';
+// Upstream feed, kept for reference: https://github.com/debpalash/VoiceStudio/releases/latest/download
 
 export function distributionPackaging(target = DISTRIBUTION_TARGET) {
   if (target === 'snap-store') {
@@ -97,14 +97,9 @@ export function distributionPackaging(target = DISTRIBUTION_TARGET) {
   return {
     linuxTargets: ['AppImage', 'deb'],
     linuxExecutableName: 'voicestudio',
-    publish: {
-      provider: 'generic',
-      url: updateUrl,
-      channel: updateChannel,
-      // GitHub release downloads reject multi-range requests (HTTP 501), which
-      // turns every patch download into a full one; see updater.ts.
-      useMultipleRangeRequest: false,
-    },
+    // Mitthu fork: no update feed. Upstream's feed would replace Mitthu with
+    // VoiceStudio, so self-updates stay off until Mitthu publishes its own.
+    publish: null,
   };
 }
 

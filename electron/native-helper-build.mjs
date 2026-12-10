@@ -1,4 +1,5 @@
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { chmod, copyFile, mkdir } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -23,6 +24,18 @@ export async function packageNativeHelper(context) {
   const platform = context.electronPlatformName;
   const target = nativeTarget(platform, Arch[context.arch]);
   const targetDir = join(root, 'target');
+  const name = 'voicestudio-desktop-bridge' + (platform === 'win32' ? '.exe' : '');
+  const destination = join(context.packager.getResourcesDir(context.appOutDir), 'native');
+  // Mitthu fork: build machines without Rust may stage the same-version helper
+  // from an official release in build/native-helper/ (git-ignored), as the
+  // OmniVoice TTS runtime is staged in build/omnivoice-tts/.
+  const staged = resolve(dirname(fileURLToPath(import.meta.url)), 'build/native-helper', name);
+  if (existsSync(staged)) {
+    await mkdir(destination, { recursive: true });
+    await copyFile(staged, join(destination, name));
+    if (platform !== 'win32') await chmod(join(destination, name), 0o755);
+    return;
+  }
   await new Promise((resolve, reject) => {
     const child = spawn('cargo', ['build', '--locked', '--release', '--target', target], {
       cwd: root,
@@ -35,8 +48,6 @@ export async function packageNativeHelper(context) {
       code === 0 ? resolve() : reject(new Error(`Native helper build failed (${code})`)),
     );
   });
-  const name = 'voicestudio-desktop-bridge' + (platform === 'win32' ? '.exe' : '');
-  const destination = join(context.packager.getResourcesDir(context.appOutDir), 'native');
   await mkdir(destination, { recursive: true });
   const binary = join(destination, name);
   await copyFile(join(targetDir, target, 'release', name), binary);

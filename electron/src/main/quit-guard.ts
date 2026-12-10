@@ -17,10 +17,10 @@ export interface QuitGuardLabels {
 }
 
 export const DEFAULT_QUIT_GUARD_LABELS: QuitGuardLabels = {
-  title: 'VoiceStudio',
-  message: 'VoiceStudio is still working.',
+  title: 'Mitthu',
+  message: 'Mitthu is still working.',
   detail:
-    'Quitting now stops the running tasks. When you open VoiceStudio again, unfinished batches continue and interrupted renders can be resumed.',
+    'Quitting now stops the running tasks. When you open Mitthu again, unfinished batches continue and interrupted renders can be resumed.',
   quit: 'Quit anyway',
   keep: 'Keep working',
 };
